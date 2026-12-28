@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fwq19851986.github.io/reseller-profit-tracker/sitemap.xml
