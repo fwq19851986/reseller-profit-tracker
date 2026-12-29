@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Etsy Profit Calculator — Fees, Margin &amp; Break-Even Price</title>
+<meta name="description" content="Free reseller profit calculator for eBay, Etsy, Poshmark and Mercari sellers: enter sale price, cost, shipping and platform fee to see profit, margin, ROI and break-even price per order. Includes a free Excel profit tracker sample.">
+<link rel="canonical" href="https://fwq19851986.github.io/reseller-profit-tracker/etsy-profit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Reseller Profit Calculator">
+<meta property="og:description" content="See what each flip actually made after cost, shipping and platform fees. Free Excel tracker sample included.">
+<meta property="og:url" content="https://fwq19851986.github.io/reseller-profit-tracker/">
+<meta property="og:image" content="https://fwq19851986.github.io/reseller-profit-tracker/cover.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Reseller Profit Calculator","url":"https://fwq19851986.github.io/reseller-profit-tracker/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate profit, margin, ROI and break-even price per resold item after cost, shipping and platform fees."}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+main{max-width:720px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:28px;line-height:1.25} h2{font-size:20px;margin-top:36px} .sub{color:#94a3b8}
+.card{background:#1e293b;border-radius:16px;padding:20px;margin:20px 0}
+label{display:block;margin:14px 0 6px;color:#cbd5e1;font-size:14px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px}
+.result{font-size:20px;margin-top:18px;line-height:1.6} .pos{color:#4ade80}.neg{color:#f87171}
+a.btn{display:inline-block;margin:8px 8px 0 0;padding:12px 18px;border-radius:10px;background:#f59e0b;color:#111;font-weight:700;text-decoration:none}
+a.ghost{background:transparent;color:#fbbf24;border:1px solid #f59e0b}
+small,p{color:#cbd5e1} .note{color:#94a3b8;font-size:14px}
+</style>
+</head>
+<body><main>
+<h1>Free Etsy Profit Calculator</h1>
+<p class="sub">See what each Etsy sale actually made after item cost, shipping and Etsy fees — profit, margin, ROI and break-even price, no sign-up.</p>
+<div class="card">
+<label>Marketplace fee preset
+<select id="preset">
+<option value="13">eBay (approx. 13%)</option>
+<option value="9.5" selected>Etsy (approx. 9.5% incl. transaction + payment)</option>
+<option value="20">Poshmark (20%)</option>
+<option value="10">Mercari (approx. 10%)</option>
+<option value="custom">Custom fee %</option>
+</select></label>
+<label>Sale price ($)<input id="price" type="number" step="0.01" min="0" value="45"></label>
+<label>Item cost ($)<input id="cost" type="number" step="0.01" min="0" value="18"></label>
+<label>Shipping you pay ($)<input id="ship" type="number" step="0.01" min="0" value="6.50"></label>
+<label>Other costs — packaging, promoted listing ($)<input id="other" type="number" step="0.01" min="0" value="0"></label>
+<label>Platform fee (%)<input id="fee" type="number" step="0.1" min="0" max="100" value="9.5"></label>
+<div class="result" id="out" aria-live="polite"></div>
+</div>
+<p class="note">Etsy charges a 6.5% transaction fee plus payment processing (about 3% + $0.25 in the US) and $0.20 listing fees. This calculator uses an approximate 9.5% preset — add listing fees under other costs.</p>
+
+<h2>Track every order automatically</h2>
+<p>Calculating one flip is easy. Tracking hundreds of orders, inventory value and monthly profit by hand is where sellers lose the picture. The Excel tracker logs orders, calculates profit and margin automatically, tracks inventory and sell-through with low-stock flags, and builds your monthly summary.</p>
+<a class="btn" href="https://howler37810.gumroad.com/l/tjeqby">Get the free sample sheet</a>
+<a class="btn ghost" href="https://howler37810.gumroad.com/l/yzhqw">Full tracker — $12.99</a>
+<p><small>Free sample: Orders sheet with sample data. Full version adds inventory tracking and monthly summary. Works in Excel, WPS and Google Sheets.</small></p>
+
+<h2>How reseller profit is calculated</h2>
+<p>Profit per order = sale price − item cost − shipping you pay − other costs − platform fee. Margin = profit ÷ sale price. ROI = profit ÷ (item cost + shipping + other costs). Break-even price is the lowest sale price that still covers all costs after the platform fee.</p>
+<h2>Why sellers track profit per order</h2>
+<p>Revenue is not profit. Fees, shipping and slow-moving inventory quietly eat margins, and a shop can look busy while barely breaking even. Logging every order shows which products, categories and price points actually make money — and which stock is tying up cash.</p>
+<h2>Other marketplace calculators</h2><p><a href="index.html">All-marketplace profit calculator</a> · <a href="ebay-profit-calculator.html">eBay calculator</a> <a href="poshmark-profit-calculator.html">Poshmark calculator</a> <a href="mercari-profit-calculator.html">Mercari calculator</a></p></main>
+<script>
+const ids=['price','cost','ship','other','fee'];
+const preset=document.getElementById('preset'), feeEl=document.getElementById('fee');
+preset.addEventListener('change',()=>{ if(preset.value!=='custom'){ feeEl.value=preset.value; } calc(); });
+feeEl.addEventListener('input',()=>{ preset.value='custom'; });
+function calc(){
+ const v=id=>parseFloat(document.getElementById(id).value)||0;
+ const price=v('price'), costs=v('cost')+v('ship')+v('other'), feePct=v('fee');
+ const fees=price*feePct/100, profit=price-costs-fees;
+ const margin=price?profit/price*100:0;
+ const roi=costs?profit/costs*100:0;
+ const breakeven=feePct<100?costs/(1-feePct/100):0;
+ const cls=profit>=0?'pos':'neg';
+ document.getElementById('out').innerHTML=
+  'Profit: <b class="'+cls+'">$'+profit.toFixed(2)+'</b> &nbsp; Margin: '+margin.toFixed(1)+'%<br>'+
+  'ROI on costs: '+roi.toFixed(1)+'% &nbsp; Platform fees: $'+fees.toFixed(2)+'<br>'+
+  'Break-even sale price: $'+breakeven.toFixed(2);
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script></body></html>
