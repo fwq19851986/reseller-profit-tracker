@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Mercari Profit Calculator — Fees, Margin &amp; Break-Even Price</title>
-<meta name="description" content="Free reseller profit calculator for eBay, Etsy, Poshmark and Mercari sellers: enter sale price, cost, shipping and platform fee to see profit, margin, ROI and break-even price per order. Includes a free Excel profit tracker sample.">
+<meta name="description" content="Free Mercari profit calculator: enter sale price, item cost, shipping and Mercari selling fee to see profit, margin, ROI and break-even price per sale. Includes a free Excel tracker sample for Mercari resellers.">
 <link rel="canonical" href="https://fwq19851986.github.io/reseller-profit-tracker/mercari-profit-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free Reseller Profit Calculator">
+<meta property="og:title" content="Free Mercari Profit Calculator">
 <meta property="og:description" content="See what each flip actually made after cost, shipping and platform fees. Free Excel tracker sample included.">
-<meta property="og:url" content="https://fwq19851986.github.io/reseller-profit-tracker/">
+<meta property="og:url" content="https://fwq19851986.github.io/reseller-profit-tracker/mercari-profit-calculator.html">
 <meta property="og:image" content="https://fwq19851986.github.io/reseller-profit-tracker/cover.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Free Reseller Profit Calculator","url":"https://fwq19851986.github.io/reseller-profit-tracker/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate profit, margin, ROI and break-even price per resold item after cost, shipping and platform fees."}
@@ -45,6 +45,7 @@ small,p{color:#cbd5e1} .note{color:#94a3b8;font-size:14px}
 <label>Other costs — packaging, promoted listing ($)<input id="other" type="number" step="0.01" min="0" value="0"></label>
 <label>Platform fee (%)<input id="fee" type="number" step="0.1" min="0" max="100" value="10"></label>
 <div class="result" id="out" aria-live="polite"></div>
+<p class="note" style="margin-top:14px">Want this calculated for <b>every</b> order automatically? <a href="https://howler37810.gumroad.com/l/tjeqby" style="color:#fbbf24;font-weight:700">Get the free Excel sample</a> · <a href="https://howler37810.gumroad.com/l/yzhqw" style="color:#fbbf24;font-weight:700">Full tracker — $12.99</a></p>
 </div>
 <p class="note">Mercari seller fees are around 10% plus payment processing depending on your account terms. This calculator uses an approximate 10% preset — adjust it to match your fee schedule.</p>
 
@@ -58,7 +59,13 @@ small,p{color:#cbd5e1} .note{color:#94a3b8;font-size:14px}
 <p>Profit per order = sale price − item cost − shipping you pay − other costs − platform fee. Margin = profit ÷ sale price. ROI = profit ÷ (item cost + shipping + other costs). Break-even price is the lowest sale price that still covers all costs after the platform fee.</p>
 <h2>Why sellers track profit per order</h2>
 <p>Revenue is not profit. Fees, shipping and slow-moving inventory quietly eat margins, and a shop can look busy while barely breaking even. Logging every order shows which products, categories and price points actually make money — and which stock is tying up cash.</p>
-<h2>Other marketplace calculators</h2><p><a href="index.html">All-marketplace profit calculator</a> · <a href="ebay-profit-calculator.html">eBay calculator</a> <a href="etsy-profit-calculator.html">Etsy calculator</a> <a href="poshmark-profit-calculator.html">Poshmark calculator</a></p></main>
+<h2>Other marketplace calculators</h2><p><a href="index.html">All-marketplace profit calculator</a> · <a href="ebay-profit-calculator.html">eBay calculator</a> <a href="etsy-profit-calculator.html">Etsy calculator</a> <a href="poshmark-profit-calculator.html">Poshmark calculator</a></p>
+<h2>Frequently asked questions</h2>
+<p><b>Is this calculator free?</b> Yes — no sign-up, nothing to install. The free Excel sample sheet is also $0 on Gumroad.</p>
+<p><b>What does the full tracker add?</b> The $12.99 full version adds inventory tracking with stock value and low-stock flags, sell-through, and an automatic monthly profit summary, on top of the Orders sheet in the free sample.</p>
+<p><b>Which spreadsheet apps does it work in?</b> Microsoft Excel, WPS Office and Google Sheets.</p>
+<p><b>Are the fee presets exact?</b> No — they are approximations. Marketplace fees vary by category, account and country, so adjust the fee % to match your own fee schedule.</p>
+</main>
 <script>
 const ids=['price','cost','ship','other','fee'];
 const preset=document.getElementById('preset'), feeEl=document.getElementById('fee');
